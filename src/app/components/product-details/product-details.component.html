@@ -1,0 +1,50 @@
+@if(productDetails){
+<div class="details-container">
+
+    <div class="details-card">
+
+        <!-- Image Section -->
+        <div class="image-section">
+            <img [src]="productDetails.imageUrl" [alt]="productDetails.name">
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <h1 class="productDetails-title">{{ productDetails.name }}</h1>
+
+            <p class="productDetails-category">
+                Category: {{ productDetails.category }}
+            </p>
+
+            <p class="productDetails-price">
+                {{ productDetails.price | currency }}
+            </p>
+
+            <p class="productDetails-description">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                This is a placeholder description for the productDetails.
+            </p>
+
+            <p class="productDetails-quantity" [ngClass]="{
+           'in-stock': productDetails.quantity > 0,
+           'out-of-stock': productDetails.quantity === 0
+         }">
+                {{ productDetails.quantity > 0 ? 'In Stock' : 'Out of Stock' }}
+            </p>
+
+            <button class="add-btn" [disabled]="productDetails.quantity === 0">
+                Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+}@else { <p class="text-center text-muted">productDetails not found.</p> }
+
+
+<button class="btn btn-secondary mt-4" (click)="goBack()">Back to Products</button>
+
+
+<app-related-products [product]="productDetails"></app-related-products>

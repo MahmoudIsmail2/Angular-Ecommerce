@@ -1,0 +1,7 @@
+<app-slider></app-slider>
+<hr/>
+<div class="home-content">  
+    <app-categories (onFilterByCategory)="filterByCategory($event)"></app-categories>
+    <hr/>
+  <app-products [categoryId]="categoryId"></app-products>
+</div>

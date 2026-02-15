@@ -1,0 +1,16 @@
+<div class="categories-container mt-4" >
+  <div class="category-list mx-auto" style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+    @for(cat of categories; track cat.id) {
+      <button 
+        mat-button
+        class="category-btn" 
+        matTooltip="{{ cat.description }}" 
+        aria-label="Category button"
+        [value]="cat.id"
+        (click)="filterByCategory(cat.id)"
+      >
+        {{ cat.name }}
+      </button>
+    }
+  </div>
+</div>

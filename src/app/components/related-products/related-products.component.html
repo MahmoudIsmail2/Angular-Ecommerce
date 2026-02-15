@@ -1,0 +1,31 @@
+<div class="related-section">
+
+  <h2 class="section-title">Related Products</h2>
+
+  <div class="related-grid">
+
+    @for (prd of realtedProducts; track prd.id) {
+      <div class="product-card">
+
+        <div class="image-wrapper">
+          <img [src]="prd.imageUrl" [alt]="prd.name">
+        </div>
+
+        <div class="card-body">
+          <h5 class="product-name">{{ prd.name }}</h5>
+
+          <p class="product-price">
+            {{ prd.price | currency }}
+          </p>
+
+          <button class="view-btn" [routerLink]="['/productDetails', prd.id]">
+            View Details
+          </button>
+        </div>
+
+      </div>
+    }
+
+  </div>
+
+</div>
